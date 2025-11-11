@@ -135,11 +135,10 @@ public class UserController {
 	        linkTo(methodOn(UserController.class).getUserOrder(uid, savedOrder.getId())).withSelfRel(),
 	        linkTo(methodOn(UserController.class).getUser(uid)).withRel("user"),
 	        linkTo(methodOn(UserController.class).getUserOrders(uid)).withRel("orders")
+	        
 	    );
 
-	    return ResponseEntity
-	        .created(linkTo(methodOn(UserController.class).getUserOrder(uid, savedOrder.getId())).toUri())
-	        .body(savedOrder);
+	    return new ResponseEntity<T>(savedOrder,HttpStatus.Created);
 	}
 
 	
