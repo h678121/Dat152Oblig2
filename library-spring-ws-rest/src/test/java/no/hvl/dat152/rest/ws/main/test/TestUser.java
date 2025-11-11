@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -121,12 +122,13 @@ class TestUser {
 				.body(order)
 				.post(API_ROOT+"/users/{id}/orders", "2");
 
-		List<Object> isbns = response.jsonPath().getList("isbn");
-		List<Object> hrefs = response.jsonPath().getList("links");
+		String isbns = response.jsonPath().getString("isbn");
+		String hrefs = response.jsonPath().getString("_links.self.href");
 		
 	    assertEquals(HttpStatus.CREATED.value(), response.getStatusCode());
 	    assertTrue(isbns.contains("rstuv1540"));
-	    assertTrue(hrefs.get(0).toString().contains("href"));
+	    assertTrue(hrefs.startsWith("http"));
+	    
 
 	}
 	

@@ -108,7 +108,7 @@ class TestUser {
 				.body(order)
 				.post(API_ROOT+"/users/{id}/orders", 1);			// post order for user 1
 		
-		List<Object> isbns = response.jsonPath().getList("isbn");
+		String isbns = response.jsonPath().getString("isbn");
 
 	    assertEquals(HttpStatus.CREATED.value(), response.getStatusCode());
 	    assertTrue(isbns.contains("rstuv1540"));
